@@ -42,10 +42,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-if APP_DIR.exists():
-    app.mount("/app", StaticFiles(directory=str(APP_DIR), html=True), name="app")
-
-
 @app.get("/health")
 def health():
     return {"status": "ok"}
@@ -97,3 +93,7 @@ def api_generate_facturx(payload: InvoicePayload):
 
     except Exception as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+if APP_DIR.exists():
+    app.mount("/", StaticFiles(directory=str(APP_DIR), html=True), name="app")
