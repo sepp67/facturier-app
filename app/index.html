@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Facturier Demo · Application</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <main>
+    <section class="app-shell" id="demo">
+      <div class="container app-wrap">
+        <div class="app-intro">
+          <div>
+            <h2>Tester avec une vraie facture</h2>
+                        <p>
+              Voici le générateur de facture électronique. Comme un facturier papier, il se compose
+              d’une page avec des champs à remplir.
+            </p>
+            <p>
+              Remplissez les champs avec vos informations puis cliquez sur <strong>Générer la facture</strong>.
+              Vous obtenez un fichier conforme au format demandé par les plateformes agréées.
+            </p>
+          </div>
+          <a class="btn secondary" href="https://facturier.lavallee.tech/#offres">Voir les offres</a>
+        </div>
+
+        <div class="page">
+          <h1 class="invoice-title">Générateur de facture électronique</h1>
+          <div class="subtitle">
+            Remplissez les champs comme sur un facturier papier. Les totaux et le détail de TVA sont recalculés automatiquement.
+          </div>
+
+          <div class="controls no-print">
+            <button type="button" id="generate-facturx">Générer la facture</button>
+          </div>
+
+          <div class="section-block">
+            <h2>Informations générales</h2>
+            <div class="box">
+              <div class="field">
+                <label for="customer-type">Type de client</label>
+                <select id="customer-type">
+                  <option value="business" selected="selected">Entreprise</option>
+                  <option value="private">Particulier</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="invoice-number">Numéro de facture</label>
+                <input id="invoice-number" value="F26-0001">
+              </div>
+
+              <div class="field">
+                <label for="invoice-date">Date de facture</label>
+                <input id="invoice-date" type="date" value="2026-03-12">
+              </div>
+
+              <div class="field">
+                <label for="due-date">Date d'échéance</label>
+                <input id="due-date" type="date" value="2026-04-12">
+              </div>
+
+              <div class="field">
+                <label for="currency">Devise</label>
+                <select id="currency">
+                  <option selected="selected">EUR</option>
+                  <option>USD</option>
+                  <option>GBP</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <h2>Contacts</h2>
+            <div class="two-cols">
+              <div class="col">
+                <div class="section-title">Émetteur</div>
+
+                <div class="field">
+                  <label for="seller-name">Entreprise</label>
+                  <input id="seller-name" value="Mon Artisan SAS">
+                </div>
+
+                <div class="field">
+                  <label for="seller-siren">SIREN</label>
+                  <input id="seller-siren" value="123 456 789">
+                </div>
+
+                <div class="field">
+                  <label for="seller-vat">TVA</label>
+                  <input id="seller-vat" value="FR12123456789">
+                </div>
+
+                <div class="field">
+                  <label for="seller-street">Adresse</label>
+                  <input id="seller-street" value="12 rue des Tuiles">
+                </div>
+
+                <div class="field">
+                  <label for="seller-postcode">Code postal</label>
+                  <input id="seller-postcode" value="67210">
+                </div>
+
+                <div class="field">
+                  <label for="seller-city">Ville</label>
+                  <input id="seller-city" value="Obernai">
+                </div>
+
+                <div class="field">
+                  <label for="seller-country">Pays</label>
+                  <input id="seller-country" value="FR">
+                </div>
+
+                <div class="field">
+                  <label for="seller-email">Email</label>
+                  <input id="seller-email" value="contact@monartisan.fr">
+                </div>
+
+                <div class="field">
+                  <label for="seller-phone">Téléphone</label>
+                  <input id="seller-phone" value="0600000000">
+                </div>
+              </div>
+
+              <div class="col">
+                <div class="section-title">Client</div>
+
+                <div class="field" id="buyer-name-field">
+                  <label for="buyer-name">Nom / entreprise</label>
+                  <input id="buyer-name" value="Client Exemple SARL">
+                </div>
+
+                <div class="field" id="buyer-siren-field">
+                  <label for="buyer-siren">SIREN</label>
+                  <input id="buyer-siren" value="987 654 321">
+                  <div class="field-meta">Recommandé pour une facture destinée à une entreprise.</div>
+                </div>
+
+                <div class="field" id="buyer-vat-field">
+                  <label for="buyer-vat">TVA</label>
+                  <input id="buyer-vat" value="FR98987654321">
+                </div>
+
+                <div class="field" id="buyer-street-field">
+                  <label for="buyer-street">Adresse</label>
+                  <input id="buyer-street" value="5 rue de l’Industrie">
+                </div>
+
+                <div class="field" id="buyer-postcode-field">
+                  <label for="buyer-postcode">Code postal</label>
+                  <input id="buyer-postcode" value="67000">
+                </div>
+
+                <div class="field" id="buyer-city-field">
+                  <label for="buyer-city">Ville</label>
+                  <input id="buyer-city" value="Strasbourg">
+                </div>
+
+                <div class="field">
+                  <label for="buyer-country">Pays</label>
+                  <input id="buyer-country" value="FR">
+                </div>
+
+                <div class="field">
+                  <label for="buyer-email">Email</label>
+                  <input id="buyer-email" value="factures@clientexemple.fr">
+                </div>
+
+                <div class="field">
+                  <label for="buyer-phone">Téléphone</label>
+                  <input id="buyer-phone" value="0300000000">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <h2>Lignes de facture</h2>
+            <div class="controls no-print">
+              <button type="button" id="add-line">Ajouter une ligne</button>
+            </div>
+
+            <table class="lines-table" id="lines-table">
+              <thead>
+                <tr>
+                  <th style="width: 12%;">Code</th>
+                  <th>Description</th>
+                  <th style="width: 10%;">Quantité</th>
+                  <th style="width: 12%;">Unité</th>
+                  <th style="width: 12%;">Prix unitaire HT</th>
+                  <th style="width: 10%;">TVA %</th>
+                  <th style="width: 12%;">Total HT</th>
+                  <th class="no-print" style="width: 7%;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="lines-body">
+                <tr>
+                  <td><input value="PRESTA-001"></td>
+                  <td><textarea>Pose de structure bois</textarea></td>
+                  <td><input type="number" step="0.001" value="2" class="qty"></td>
+                  <td><input value="jour" class="unit"></td>
+                  <td><input type="number" step="0.01" value="450.00" class="unit-price"></td>
+                  <td><input type="number" step="0.01" value="20.0" class="vat-rate"></td>
+                  <td class="num line-total">900.00</td>
+                  <td class="no-print"><button type="button" class="secondary remove-line">X</button></td>
+                </tr>
+                <tr>
+                  <td><input value="BOIS-002"></td>
+                  <td><textarea>Fourniture de chevrons</textarea></td>
+                  <td><input type="number" step="0.001" value="18" class="qty"></td>
+                  <td><input value="u" class="unit"></td>
+                  <td><input type="number" step="0.01" value="16.50" class="unit-price"></td>
+                  <td><input type="number" step="0.01" value="20.0" class="vat-rate"></td>
+                  <td class="num line-total">297.00</td>
+                  <td class="no-print"><button type="button" class="secondary remove-line">X</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="section-block">
+            <div class="summary-grid">
+              <div>
+                <h2>Détails TVA</h2>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Base HT</th>
+                      <th>Taux TVA</th>
+                      <th>Montant TVA</th>
+                    </tr>
+                  </thead>
+                  <tbody id="vat-summary-body">
+                    <tr>
+                      <td class="num">1197.00 EUR</td>
+                      <td class="num">20.00 %</td>
+                      <td class="num">239.40 EUR</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div>
+                <h2>Totaux</h2>
+                <table>
+                  <tbody>
+                    <tr><td>Total lignes HT</td><td class="num" id="total-lines-ht">1197.00 EUR</td></tr>
+                    <tr><td>Base taxable</td><td class="num" id="tax-base-total">1197.00 EUR</td></tr>
+                    <tr><td>TVA</td><td class="num" id="tax-total">239.40 EUR</td></tr>
+                    <tr><td>Total TTC</td><td class="num" id="grand-total">1436.40 EUR</td></tr>
+                    <tr><td>Net à payer</td><td class="num" id="due-payable">1436.40 EUR</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <h2>Mentions légales</h2>
+            <div class="box">
+              <div class="field">
+                <label for="legal-1">Mention 1</label>
+                <textarea id="legal-1">Aucun escompte pour paiement anticipé.</textarea>
+              </div>
+
+              <div class="field">
+                <label for="legal-2">Mention 2</label>
+                <textarea id="legal-2">Pénalité de retard : 10 %.</textarea>
+              </div>
+
+              <div class="field">
+                <label for="legal-3">Mention 3</label>
+                <textarea id="legal-3">Indemnité forfaitaire pour frais de recouvrement : 40 €.</textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <h2>Paiement</h2>
+            <div class="box">
+              <div class="field">
+                <label for="iban">IBAN</label>
+                <input id="iban" value="FR7612345678901234567890123">
+              </div>
+            </div>
+          </div>
+
+          <p class="small">
+            Cette page fonctionne hors ligne pour la saisie et le recalcul des montants.
+            Le bouton <strong>Générer la facture</strong> déclenche la génération du fichier Factur-X via le backend de démonstration.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <template id="line-template">
+    <tr>
+      <td><input value="CODE"></td>
+      <td><textarea>Description</textarea></td>
+      <td><input type="number" step="0.001" value="1" class="qty"></td>
+      <td><input value="u" class="unit"></td>
+      <td><input type="number" step="0.01" value="0.00" class="unit-price"></td>
+      <td><input type="number" step="0.01" value="20.0" class="vat-rate"></td>
+      <td class="num line-total">0.00</td>
+      <td class="no-print"><button type="button" class="secondary remove-line">X</button></td>
+    </tr>
+  </template>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>
