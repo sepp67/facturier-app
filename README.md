@@ -8,10 +8,11 @@ Saisie HTML → JSON → XML CII → PDF → Factur-X
 ```
 
 ⚠️ Ce projet est une démonstration pédagogique, pas une solution de
-production.
+production. Vous pouvez tester la version en ligne sur: [`facturier.lavallee.tech/app/`](https://facturier.lavallee.tech/app/)
 
 Ce dépôt ne contient pas la landing page publique du projet (voir le dépôt
 séparé [`facturier-landing`](https://github.com/sepp67/facturier-landing)).
+La landing page est consutable en ligne sur [`facturier.lavallee.tech`](https://facturier.lavallee.tech)
 
 ## Contenu
 
